@@ -76,7 +76,7 @@ const sessionOptions = {
 };
 
 app.get("/",(req,res)=>{
-    res.send("all is well");
+    res.redirect("/listings");
 });
 
 
