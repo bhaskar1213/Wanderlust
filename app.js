@@ -98,80 +98,6 @@ app.use((req,res,next)=>{
     next();
 });
 
-// app.get("/demouser", async(req,res)=>{
-
-//     let fakeUser = new User({
-//         email: "student@gmail.com",
-//         username: "any-student",
-//     });
-    
-//     let registeredUser = await User.register(fakeUser, "helloworld");
-//     res.send(registeredUser);
-// });
-
-
-//======================================================
-// Everything below was removed from app.js
-//======================================================
-
-// ❌ Removed:
-// const Listing=require("./models/listing");
-// const Reviews=require("./models/review");
-//
-// Reason:
-// Only the routers use these models now.
-// app.js doesn't directly talk to the database anymore.
-
-
-// ❌ Removed:
-// const {listingSchema,reviewSchema}=require("./schema");
-//
-// Reason:
-// Validation now belongs to each router.
-// listings.js validates listings.
-// reviews.js validates reviews.
-
-
-// ❌ Removed:
-// validateListing middleware
-//
-// Reason:
-// It is used only inside listings.js.
-
-
-// ❌ Removed:
-// validateReview middleware
-//
-// Reason:
-// It is used only inside reviews.js.
-
-
-// ❌ Removed:
-// GET /listings
-// GET /listings/new
-// POST /listings
-// GET /listings/:id
-// GET /listings/:id/edit
-// PUT /listings/:id
-// DELETE /listings/:id
-//
-// Reason:
-// All listing-related routes are now inside
-// routes/listings.js.
-
-
-// ❌ Removed:
-// POST /listings/:id/reviews
-// DELETE /listings/:id/reviews/:reviewId
-//
-// Reason:
-// All review-related routes are now inside
-// routes/reviews.js.
-
-
-//======================================================
-// Mount Routers
-//======================================================
 
 // Every route inside listings.js starts with /listings
 app.use("/listings",listingRouter);
@@ -191,10 +117,8 @@ app.use("/", userRouter);
 
 /// 
 
-//======================================================
-// Error Handling
-//======================================================
 
+// Error Handling
 app.all("/*splat",(req,res,next)=>{
     next(new ExpressError(404,"Page Not Found!"));
 });
