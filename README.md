@@ -6,9 +6,12 @@ Wanderlust is a full-stack web application inspired by Airbnb, where users can c
 
 - User authentication using Passport.js
 - User signup, login, and logout
-- Create, read, update, and delete listings
+- Create, read, update, and delete travel listings
 - Add and delete reviews for listings
 - Authorization for listing owner and review author
+- Booking functionality for listings
+- Wishlist page for saved listings
+- Map integration for listing locations
 - Flash messages for success and error feedback
 - Server-side validation using Joi
 - MongoDB database integration using Mongoose
@@ -37,32 +40,78 @@ Wanderlust is a full-stack web application inspired by Airbnb, where users can c
 ## Project Structure
 
 ```txt
-Wanderlust/
+MAJORPROJECT/
 ├── controllers/
+│   ├── booking.js
+│   ├── listings.js
+│   ├── reviews.js
+│   └── users.js
+│
+├── init/
+│   ├── data.js
+│   ├── geocodeOldListings.js
+│   └── index.js
+│
 ├── models/
+│   ├── booking.js
 │   ├── listing.js
 │   ├── review.js
 │   └── user.js
-│
-├── routes/
-│   ├── listing.js
-│   ├── review.js
-│   └── user.js
-│
-├── views/
-│   ├── includes/
-│   ├── layouts/
-│   ├── listings/
-│   └── users/
 │
 ├── public/
+│   ├── css/
+│   │   ├── rating.css
+│   │   └── style.css
+│   │
+│   └── js/
+│       ├── indexMap.js
+│       ├── map.js
+│       └── script.js
+│
+├── routes/
+│   ├── bookings.js
+│   ├── listings.js
+│   ├── reviews.js
+│   └── user.js
+│
 ├── utils/
-├── middleware.js
-├── schema.js
-├── cloudConfig.js
+│   └── ExpressError.js
+│
+├── views/
+│   ├── bookings/
+│   │   ├── index.ejs
+│   │   └── new.ejs
+│   │
+│   ├── includes/
+│   │   ├── flash.ejs
+│   │   ├── footer.ejs
+│   │   └── navbar.ejs
+│   │
+│   ├── layouts/
+│   │   └── boilerplate.ejs
+│   │
+│   ├── listings/
+│   │   ├── edit.ejs
+│   │   ├── error.ejs
+│   │   ├── index.ejs
+│   │   ├── map.ejs
+│   │   ├── new.ejs
+│   │   └── show.ejs
+│   │
+│   └── users/
+│       ├── login.ejs
+│       ├── signup.ejs
+│       └── wishlist.ejs
+│
+├── .env
+├── .gitignore
 ├── app.js
+├── cloudConfig.js
+├── middleware.js
+├── package-lock.json
 ├── package.json
-└── README.md
+├── README.md
+└── schema.js
 ```
 
 
@@ -79,6 +128,15 @@ Wanderlust/
 - Reviews include rating and comment.
 - Review authors can delete only their own reviews.
 - Listings and reviews are connected using MongoDB references.
+
+### Bookings
+- Users can create bookings for listings.
+- Booking-related routes, controllers, models, and views are separated for cleaner project structure.
+- Booking data is stored in MongoDB using a dedicated booking model.
+
+### Wishlist
+- Users can access a wishlist page.
+- Wishlist functionality is handled through user-specific views and routes.
 
 ### Authentication and Authorization
 - Users can sign up, log in, and log out.
